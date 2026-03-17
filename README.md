@@ -100,3 +100,23 @@ ros2 run project1_description teleop.py
 - **`np.maximum_sctype` error** — Your NumPy version is incompatible with `transforms3d`. Fix with `pip install "numpy<2.0"` or `pip install --upgrade transforms3d`.
 - **`No module named 'pynput'`** — Install it with `pip install pynput`.
 - **Controllers not loading** — Make sure `ros-humble-ros2-controllers` and `ros-humble-controller-manager` are installed.
+
+# Falcon Integration
+
+The robot model was also deployed on a Falcon simulation platform via remote server access. Blender was used to convert the URDF model to FBX format, which is required by the Falcon editor.
+
+## Challenges Encountered
+
+- **System crash on local installation** — Initial attempts to install the Falcon Editor locally failed due to its high graphical demands, resulting in a PC crash.
+- **VM complexity** — Switching to a team-provided virtual machine introduced a steep learning curve with the UI and difficulty controlling the environment via mouse over a remote connection.
+- **Physics engine knowledge gap** — The underlying physics engine required deeper domain knowledge than initially anticipated, creating a barrier to effective operation.
+- **Limited troubleshooting resources** — Internal documentation and community support for the Falcon Editor were insufficient to resolve simulation errors efficiently.
+- **Unresolved directional error** — A critical issue where the vehicle moved in the opposite direction could not be resolved before the project deadline.
+- **video ink** -
+https://drive.google.com/file/d/1DC-G-qakksDE5BW8vHc-ZRFR2-tt5KQR/view
+
+## Contributors
+
+- Rahul Ravi Vk
+- Rishi Mehta
+- Pratham Salvi
