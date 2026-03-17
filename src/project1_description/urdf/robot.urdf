@@ -1,0 +1,648 @@
+<?xml version="1.0"?>
+<robot name="my_robot">
+    <!-- Link car -->
+    <link name="car">
+        <inertial>
+            <origin xyz="0.000364193 0.0170683 -0.0566675" rpy="0 0 0" />
+            <mass value="272.317" />
+            <inertia ixx="8.48995" ixy="-3.27564e-08" ixz="-0.693355" iyy="18.5955"
+                iyz="-5.76939e-08"
+                izz="22.1053" />
+        </inertial>
+        <!-- Part car -->
+        <visual>
+            <origin xyz="-0.0436802 0.0170683 -0.11065" rpy="-5.08255e-17 -1.95707e-17 -3.14159" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/car.stl" />
+            </geometry>
+            <material name="car_material">
+                <color rgba="0.768627 0.886275 0.952941 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-0.0436802 0.0170683 -0.11065" rpy="-5.08255e-17 -1.95707e-17 -3.14159" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/car.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Root link that defines the correct forward direction (+X) -->
+    <link name="base_link" />
+
+    <!-- Attach the car link and rotate it so that its front (+Y in mesh) aligns with +X -->
+    <joint name="base_to_car" type="fixed">
+        <parent link="base_link" />
+        <child link="car" />
+        <origin xyz="0 0 0" rpy="0 0 0" />  <!-- Rotate -90° around Z -->
+    </joint>
+
+    <!-- Link wheel_2 -->
+    <link name="wheel_front_right">
+        <inertial>
+            <origin xyz="-4.38138e-12 -1.4146e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="1.01214e-13" ixz="-4.89218e-13" iyy="0.00676592"
+                iyz="-1.20403e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_2 -->
+        <visual>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 8.85232e-34 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+            <material name="wheel_front_right_material">
+                <color rgba="0.286275 0.113725 0.113725 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 8.85232e-34 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from car to wheel_2 -->
+    <!-- <joint name="wheel_1_rotate" type="continuous">
+    <origin xyz="0.207 -0.160732 -0.21965" rpy="1.5708 1.74171e-17 -3.14159" />
+    <parent link="car" />
+    <child link="wheel_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint> -->
+    <joint
+        name="wheel_1_turn" type="revolute">
+        <origin xyz="0.207 -0.160732 -0.21965" rpy="1.5708 1.74171e-17 -3.14159" />
+        <parent link="car" />
+        <child link="wheel_front_right" />
+        <axis xyz="0 1 0" />
+        <limit effort="10" velocity="10" lower="-1.0" upper="1.0" />
+    </joint>
+    <!-- Link wheel_1 -->
+    <link name="wheel_front_left">
+        <inertial>
+            <origin xyz="-6.01019e-12 1.59076e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="-1.42973e-13" ixz="-6.95964e-13" iyy="0.00676592"
+                iyz="1.4119e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_1 -->
+        <visual>
+            <origin xyz="0.25068 -0.109 0.2028" rpy="1.5708 8.85232e-34 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_1.stl" />
+            </geometry>
+            <material name="wheel_front_left_material">
+                <color rgba="0.286275 0.113725 0.113725 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.25068 -0.109 0.2028" rpy="1.5708 8.85232e-34 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_1.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from car to wheel_1 -->
+    <!-- <joint name="wheel_2_rotate" type="continuous">
+    <origin xyz="0.207 0.194868 -0.21965" rpy="1.5708 -1.74171e-17 4.16334e-16" />
+    <parent link="car" />
+    <child link="wheel_1" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint> -->
+
+    <joint
+        name="wheel_2_turn" type="revolute">
+        <origin xyz="0.207 0.194868 -0.21965" rpy="1.5708 -1.74171e-17 4.16334e-16" />
+        <parent link="car" />
+        <child link="wheel_front_left" />
+        <axis xyz="0 1 0" />
+        <limit effort="10" velocity="10" lower="-1.0" upper="1.0" />
+        <!-- <mimic joint="wheel_1_turn" multiplier="1.0" offset="0.0" /> -->
+    </joint>
+
+    <!-- Link wheel_3 -->
+    <link name="wheel_back_left">
+        <inertial>
+            <origin xyz="4.38155e-12 1.4146e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="1.01214e-13" ixz="4.89218e-13" iyy="0.00676592"
+                iyz="1.20403e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_3 -->
+        <visual>
+            <origin xyz="-0.25068 -0.109 0.2028" rpy="1.5708 -2.46519e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_3.stl" />
+            </geometry>
+            <material name="wheel_back_left_material">
+                <color rgba="0.266667 0.0941176 0.0941176 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-0.25068 -0.109 0.2028" rpy="1.5708 -2.46519e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_3.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from car to wheel_3 -->
+    <joint name="wheel_3_rotate" type="continuous">
+        <origin xyz="-0.294361 0.194868 -0.21965" rpy="1.5708 -0.101632 3.60341e-16" />
+        <parent link="car" />
+        <child link="wheel_back_left" />
+        <axis xyz="0 0 -1" />
+        <limit effort="10" velocity="10" />
+    </joint>
+    <!-- Link wheel_2_2 -->
+    <link name="wheel_back_right">
+        <inertial>
+            <origin xyz="-4.38144e-12 -1.4146e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="1.01214e-13" ixz="-4.89218e-13" iyy="0.00676592"
+                iyz="-1.20403e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_2_2 -->
+        <visual>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 8.85232e-34 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+            <material name="wheel_back_right_material">
+                <color rgba="0.286275 0.113725 0.113725 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 8.85232e-34 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from car to wheel_2_2 -->
+    <joint name="wheel_4_rotate" type="continuous">
+        <origin xyz="-0.294361 -0.160732 -0.21965" rpy="1.5708 1.74171e-17 -3.14159" />
+        <parent link="car" />
+        <child link="wheel_back_right" />
+        <axis xyz="0 0 1" />
+        <limit effort="10" velocity="10" />
+    </joint>
+    <!-- Link trailer_1 -->
+    <link name="trailer_1">
+        <inertial>
+            <origin xyz="0.553918 -0.00073121 -0.0382477" rpy="0 0 0" />
+            <mass value="198.4" />
+            <inertia ixx="5.22123" ixy="-1.03955e-06" ixz="0.000607173" iyy="12.0187"
+                iyz="-2.42206e-09"
+                izz="15.9386" />
+        </inertial>
+        <!-- Part trailer_1 -->
+        <visual>
+            <origin xyz="0.153998 0.253269 -0.0512474" rpy="0 -0 -9.94689e-34" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/trailer_1.stl" />
+            </geometry>
+            <material name="trailer_1_material">
+                <color rgba="0 0 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.153998 0.253269 -0.0512474" rpy="0 -0 -9.94689e-34" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/trailer_1.stl" />
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="trailer_1_left_wheel">
+        <inertial>
+            <origin xyz="4.38122e-12 1.4146e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="1.01214e-13" ixz="4.89218e-13" iyy="0.00676592"
+                iyz="1.20403e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_3_3 -->
+        <visual>
+            <origin xyz="-0.25068 -0.109 0.2028" rpy="1.5708 2.3019e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_3.stl" />
+            </geometry>
+            <material name="trailer_1_left_wheel_material">
+                <color rgba="0.266667 0.0941176 0.0941176 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-0.25068 -0.109 0.2028" rpy="1.5708 2.3019e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_3.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from trailer_1 to wheel_3_3 -->
+    <joint name="trailer_1_left_wheel_rotate" type="continuous">
+        <origin xyz="0.553998 -0.279731 -0.116418" rpy="1.5708 4.97587e-16 3.14159" />
+        <parent link="trailer_1" />
+        <child link="trailer_1_left_wheel" />
+        <axis xyz="0 0 -1" />
+        <limit effort="10" velocity="10" />
+    </joint>
+    <!-- Link wheel_2_4 -->
+    <link name="trailer_1_right_wheel">
+        <inertial>
+            <origin xyz="-4.38122e-12 -1.4146e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="1.01214e-13" ixz="-4.89218e-13" iyy="0.00676592"
+                iyz="-1.20403e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_2_4 -->
+        <visual>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 2.3019e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+            <material name="trailer_1_right_wheel_material">
+                <color rgba="0.286275 0.113725 0.113725 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 2.3019e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from trailer_1 to wheel_2_4 -->
+    <joint name="trailer_1_right_wheel_rotate" type="continuous">
+        <origin xyz="0.553998 0.278269 -0.116418" rpy="1.5708 -4.97587e-16 -9.15934e-16" />
+        <parent link="trailer_1" />
+        <child link="trailer_1_right_wheel" />
+        <axis xyz="0 0 1" />
+        <limit effort="10" velocity="10" />
+    </joint>
+    <!-- Joint from car to trailer_1 -->
+    <joint name="trailer_1_hook_rotate" type="revolute">
+        <origin xyz="-0.649492 0.0170683 -0.103232" rpy="-5.08255e-17 -1.95707e-17 -3.14159" />
+        <parent link="car" />
+        <child link="trailer_1" />
+        <axis xyz="0 0 1" />
+        <limit effort="10" velocity="10" lower="-0.17" upper="0.17" />
+    </joint>
+    <!-- Link trailer_2 -->
+    <link name="trailer_2">
+        <inertial>
+            <origin xyz="0.553757 0.000731212 -0.038177" rpy="0 0 0" />
+            <mass value="192.85" />
+            <inertia ixx="5.05689" ixy="-1.49609e-16" ixz="0.00143767" iyy="11.6659"
+                iyz="3.00633e-16"
+                izz="15.5142" />
+        </inertial>
+        <!-- Part trailer_2 -->
+        <visual>
+            <origin xyz="0.153998 0.254731 -0.0537474" rpy="0 -0 -9.94689e-34" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/trailer_2.stl" />
+            </geometry>
+            <material name="trailer_2_material">
+                <color rgba="0.0862745 0.321569 0.580392 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.153998 0.254731 -0.0537474" rpy="0 -0 -9.94689e-34" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/trailer_2.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Link wheel_3_2 -->
+    <link name="trailer_2_left_wheel">
+        <inertial>
+            <origin xyz="4.38144e-12 1.4146e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="1.01214e-13" ixz="4.89218e-13" iyy="0.00676592"
+                iyz="1.20403e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_3_2 -->
+        <visual>
+            <origin xyz="-0.25068 -0.109 0.2028" rpy="1.5708 -1.45971e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_3.stl" />
+            </geometry>
+            <material name="trailer_2_left_wheel_material">
+                <color rgba="0.266667 0.0941176 0.0941176 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-0.25068 -0.109 0.2028" rpy="1.5708 -1.45971e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_3.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from trailer_2 to wheel_3_2 -->
+    <joint name="trailer_2_left_wheel_rotate" type="continuous">
+        <origin xyz="0.553998 -0.278269 -0.111928" rpy="1.5708 -7.0243e-16 3.14159" />
+        <parent link="trailer_2" />
+        <child link="trailer_2_left_wheel" />
+        <axis xyz="0 0 -1" />
+        <limit effort="10" velocity="10" />
+    </joint>
+    <!-- Link wheel_2_3 -->
+    <link name="trailer_2_right_wheel">
+        <inertial>
+            <origin xyz="-4.38144e-12 -1.4146e-11 -0.0155964" rpy="0 0 0" />
+            <mass value="2.15611" />
+            <inertia ixx="0.00676592" ixy="1.01214e-13" ixz="-4.89218e-13" iyy="0.00676592"
+                iyz="-1.20403e-12" izz="0.0111509" />
+        </inertial>
+        <!-- Part wheel_2_3 -->
+        <visual>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 -1.45971e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+            <material name="trailer_2_right_wheel_material">
+                <color rgba="0.286275 0.113725 0.113725 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.25068 0.109 0.2028" rpy="-1.5708 -1.45971e-32 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/wheel_2.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from trailer_2 to wheel_2_3 -->
+    <joint name="trailer_2_right_wheel_rotate" type="continuous">
+        <origin xyz="0.553998 0.279731 -0.111928" rpy="1.5708 7.0243e-16 -1.11022e-16" />
+        <parent link="trailer_2" />
+        <child link="trailer_2_right_wheel" />
+        <axis xyz="0 0 1" />
+        <limit effort="10" velocity="10" />
+    </joint>
+    <!-- Joint from trailer_1 to trailer_2 -->
+    <joint name="trailer_2_hook_rotate" type="revolute">
+        <origin xyz="1.04451 -0.00106933 -0.00449008" rpy="5.91646e-31 -2.08617e-30 -8.60423e-16" />
+        <parent link="trailer_1" />
+        <child link="trailer_2" />
+        <axis xyz="0 0 1" />
+        <limit effort="10" velocity="10" lower="-0.20" upper="0.20" />
+    </joint>
+    <!-- Link wheel_3_3 -->
+
+    <!-- Link lidar -->
+    <link name="lidar">
+        <inertial>
+            <origin xyz="1.03328e-18 1.28749e-18 -0.0125" rpy="0 0 0" />
+            <mass value="0.102259" />
+            <inertia ixx="3.7331e-05" ixy="0" ixz="0" iyy="3.7331e-05" iyz="0" izz="6.401e-05" />
+        </inertial>
+        <!-- Part lidar -->
+        <visual>
+            <origin xyz="0 -0.00011979 0" rpy="3.14159 -0 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/lidar.stl" />
+            </geometry>
+            <material name="lidar_material">
+                <color rgba="0.615686 0.811765 0.929412 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 -0.00011979 0" rpy="3.14159 -0 0" />
+            <geometry>
+                <mesh filename="package://project1_description/urdf/assets_2/lidar.stl" />
+            </geometry>
+        </collision>
+    </link>
+    <!-- Joint from car to lidar -->
+    <joint name="lidar_joint" type="fixed">
+        <origin xyz="-0.0102271 0.0170683 0.15935" rpy="3.14159 -0 3.14159" />
+        <parent link="car" />
+        <child link="lidar" />
+        <axis xyz="0 0 1" />
+        <limit effort="10" velocity="10" lower="-3.141592653589793" upper="3.141592653589793" />
+    </joint>
+
+
+    <gazebo reference="lidar">
+        <sensor type="ray" name="lidar_sensor">
+            <pose>0 0 0 0 0 0</pose>
+            <update_rate>10.0</update_rate>
+            <visualize>true</visualize>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14159</min_angle>
+                        <max_angle>3.14159</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.3</min>
+                    <max>10.0</max>
+                </range>
+            </ray>
+            <plugin name="gazebo_ros_laser_controller" filename="libgazebo_ros_ray_sensor.so">
+                <ros>
+                    <remapping>~/out:=scan</remapping>
+                </ros>
+                <output_type>sensor_msgs/LaserScan</output_type>
+                <frame_name>lidar</frame_name>
+            </plugin>
+        </sensor>
+    </gazebo>
+
+
+    <ros2_control
+        name="my_robot" type="system">
+        <hardware>
+            <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+
+            <!-- <plugin>mock_components/GenericSystem</plugin>
+      <param name="calculate_dynamics">true</param> -->
+        </hardware>
+        <joint name="wheel_1_turn">
+            <command_interface name="position">
+                <param name="min">-1.0</param>
+                <param name="max">1.0</param>
+            </command_interface>
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+
+        </joint>
+        <joint name="wheel_2_turn">
+            <command_interface name="position">
+                <param name="min">-1.0</param>
+                <param name="max">1.0</param>
+            </command_interface>
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+
+        </joint>
+        <joint name="wheel_3_rotate">
+            <command_interface name="velocity">
+                <param name="min">-1000.0</param>
+                <param name="max">1000.0</param>
+            </command_interface>
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+        </joint>
+        <joint name="wheel_4_rotate">
+            <command_interface name="velocity">
+                <param name="min">-1000.0</param>
+                <param name="max">1000.0</param>
+            </command_interface>
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+        </joint>
+        <joint name="trailer_1_right_wheel_rotate">
+            <command_interface name="velocity">
+            </command_interface>
+            <state_interface name="velocity" />
+            <state_interface name="position" />
+        </joint>
+        <joint name="trailer_1_left_wheel_rotate">
+            <command_interface name="velocity">
+            </command_interface>
+            <state_interface name="velocity" />
+            <state_interface name="position" />
+        </joint>
+        <joint name="trailer_2_right_wheel_rotate">
+            <command_interface name="velocity">
+            </command_interface>
+            <state_interface name="velocity" />
+            <state_interface name="position" />
+        </joint>
+        <joint name="trailer_2_left_wheel_rotate">
+            <command_interface name="velocity">
+            </command_interface>
+            <state_interface name="velocity" />
+            <state_interface name="position" />
+        </joint>
+
+        <joint name="trailer_1_hook_rotate">
+            <state_interface name="position" />
+        </joint>
+        <joint name="trailer_2_hook_rotate">
+            <state_interface name="position" />
+        </joint>
+    </ros2_control>
+    <!-- Added this plugin just to get the odom, I do not intend to control vehicle using cmd_vel-->
+    <gazebo>
+        <plugin name="object_controller" filename="libgazebo_ros_planar_move.so">
+            <commandTopic>cmd_vel</commandTopic>
+            <odometryTopic>odom</odometryTopic>
+            <odometryFrame>odom</odometryFrame>
+            <odometryRate>1000.0</odometryRate>
+            <robotBaseFrame>car</robotBaseFrame>
+        </plugin>
+    </gazebo>
+    <gazebo>
+        <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+            <parameters>$(find project1_description)/config/config.yaml</parameters>
+            <robot_param_node>/robot_state_publisher</robot_param_node>
+        </plugin>
+    </gazebo>
+    <gazebo
+        reference="car">
+        <material>Gazebo/Yellow</material>
+        <mu1 value="0.9" />
+        <mu2 value="0.9" />
+    </gazebo>
+
+    <!-- Front Wheels -->
+    <gazebo reference="wheel_front_right">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <gazebo reference="wheel_front_left">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <!-- Rear Wheels -->
+    <gazebo reference="wheel_back_left">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <gazebo reference="wheel_back_right">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <!-- Trailer Bodies -->
+    <gazebo reference="trailer_1">
+        <material>Gazebo/Blue</material>
+        <mu1 value="0.85" />
+        <mu2 value="0.85" />
+    </gazebo>
+
+    <gazebo reference="trailer_2">
+        <material>Gazebo/Green</material>
+        <mu1 value="0.85" />
+        <mu2 value="0.85" />
+    </gazebo>
+
+    <!-- Trailer 1 Wheels -->
+    <gazebo reference="trailer_1_left_wheel">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <gazebo reference="trailer_1_right_wheel">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <!-- Trailer 2 Wheels -->
+    <gazebo reference="trailer_2_left_wheel">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <gazebo reference="trailer_2_right_wheel">
+        <material>Gazebo/Brown</material>
+        <mu1 value="1.0" />
+        <mu2 value="1.0" />
+        <kp value="10000000.0" />
+        <kd value="10.0" />
+        <minDepth value="0.001" />
+    </gazebo>
+
+    <!-- LIDAR Sensor -->
+    <gazebo reference="lidar">
+        <material>Gazebo/Brown</material>
+        <mu1 value="0.0" />
+        <mu2 value="0.0" />
+    </gazebo>
+</robot>

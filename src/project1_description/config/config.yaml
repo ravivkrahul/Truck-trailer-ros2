@@ -1,0 +1,81 @@
+# ==============================================================================
+# ROS2 CONTROL CONFIGURATION FILE
+# This file configures the controller manager and defines controllers for
+# a robot with steering (position-controlled front wheels and
+# velocity-controlled rear wheels)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# CONTROLLER MANAGER CONFIGURATION
+# The controller manager loads and manages all controllers
+# ------------------------------------------------------------------------------
+controller_manager:
+  ros__parameters:
+    # Update rate for all controllers in Hz (1000 Hz = 1ms update cycle)
+    update_rate: 1000 # Hz
+
+    # Use simulated time from Gazebo instead of system time
+    use_sim_time: true
+
+    # Define the types of controllers to load
+    # Position controller for steering joints (front wheels)
+    position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    # Joint state broadcaster publishes joint states to /joint_states topic
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Velocity controller for drive joints (rear wheels)
+    velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+# ------------------------------------------------------------------------------
+# POSITION CONTROLLER CONFIGURATION
+# Controls the steering angle of front wheels
+# ------------------------------------------------------------------------------
+position_controller:
+  ros__parameters:
+    # List of joints controlled by this controller
+    joints:
+      - wheel_1_turn # Right front wheel steering joint
+      - wheel_2_turn # Left front wheel steering joint
+
+    # Interface name for position control
+    interface_name: position
+
+    # Command interfaces - how commands are sent to the joints
+    command_interfaces:
+      - position # Commands are position setpoints (angles in radians)
+
+    # State interfaces - what data is read from the joints
+    state_interfaces:
+      - position # Read current position (angle)
+      - velocity # Read current velocity (angular velocity)
+
+# ------------------------------------------------------------------------------
+# VELOCITY CONTROLLER CONFIGURATION
+# Controls the rotation speed of rear wheels and trailer wheels
+# ------------------------------------------------------------------------------
+velocity_controller:
+  ros__parameters:
+    # List of joints controlled by this controller
+    joints:
+      - wheel_3_rotate # Main vehicle left rear wheel
+      - wheel_4_rotate # Main vehicle right rear wheel
+      - trailer_1_left_wheel_rotate # First trailer left wheel
+      - trailer_1_right_wheel_rotate # First trailer right wheel
+      - trailer_2_left_wheel_rotate # Second trailer left wheel
+      - trailer_2_right_wheel_rotate # Second trailer right wheel
+
+    # Interface name for velocity control
+    interface_name: velocity
+
+    # Command interfaces - how commands are sent to the joints
+    command_interfaces:
+      - velocity # Commands are velocity setpoints (rad/s or m/s)
+
+    # State interfaces - what data is read from the joints
+    state_interfaces:
+      - position # Read current position (useful for odometry)
+      - velocity # Read current velocity (for feedback control)
